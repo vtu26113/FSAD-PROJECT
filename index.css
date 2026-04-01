@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { font-family: 'Inter', sans-serif; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0b0f0d;
+    color: #f0ebe1;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(245,158,11,0.25); color: #fef3c7; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #0b0f0d; }
+  ::-webkit-scrollbar-thumb { background: rgba(245,158,11,0.3); border-radius:3px; }
+}
+
+@layer utilities {
+  /* ─ Fonts ─ */
+  .font-display { font-family: 'Playfair Display', serif; }
+
+  /* ─ Page background with subtle woven texture ─ */
+  .page-bg {
+    background-color: #0b0f0d;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%230b0f0d'/%3E%3Crect width='1' height='1' fill='rgba(245,158,11,0.04)'/%3E%3Crect x='2' y='2' width='1' height='1' fill='rgba(245,158,11,0.04)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16,78,48,0.28) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 60%, rgba(120,80,10,0.12) 0%, transparent 55%);
+  }
+
+  /* ─ Section texture overlay ─ */
+  .texture-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 6L6 0' stroke='rgba(255,255,255,0.025)' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  /* ─ Glass / Cards ─ */
+  .glass-card {
+    background: rgba(14, 20, 16, 0.75);
+    border: 1px solid rgba(245, 158, 11, 0.12);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+  }
+  .glass-nav {
+    background: rgba(9, 14, 11, 0.88);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.10);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  .glass-modal {
+    background: rgba(10, 16, 12, 0.96);
+    border: 1px solid rgba(245, 158, 11, 0.20);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+  }
+
+  /* ─ Buttons ─ */
+  .btn-gold {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #1a1000;
+    box-shadow: 0 4px 20px rgba(245,158,11,0.30), 0 1px 0 rgba(255,255,255,0.10) inset;
+    transition: all 0.25s ease;
+  }
+  .btn-gold:hover {
+    box-shadow: 0 6px 30px rgba(245,158,11,0.50);
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .btn-emerald {
+    background: transparent;
+    color: #6ee7b7;
+    border: 1.5px solid rgba(52, 211, 153, 0.40);
+    transition: all 0.25s ease;
+  }
+  .btn-emerald:hover {
+    background: rgba(52,211,153,0.08);
+    border-color: rgba(52,211,153,0.70);
+    transform: translateY(-1px);
+  }
+
+  /* ─ Gold glow for club cards ─ */
+  .card-hover-gold:hover {
+    border-color: rgba(245,158,11,0.50) !important;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,158,11,0.15), 0 0 24px rgba(245,158,11,0.08);
+    transform: translateY(-8px);
+  }
+
+  /* ─ Input ─ */
+  .input-academic {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(245,158,11,0.15);
+    border-radius: 10px;
+    color: #f0ebe1;
+    transition: all 0.2s;
+  }
+  .input-academic::placeholder { color: rgba(160,150,130,0.55); }
+  .input-academic:focus {
+    outline: none;
+    background: rgba(245,158,11,0.05);
+    border-color: rgba(245,158,11,0.45);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.08);
+  }
+
+  /* ─ Text colours ─ */
+  .text-gold   { color: #f59e0b; }
+  .text-gold-lt { color: #fcd34d; }
+  .text-warm   { color: #f0ebe1; }
+  .text-muted  { color: #8a7e6e; }
+
+  /* ─ Dividers ─ */
+  .divider-gold { height:1px; background: linear-gradient(90deg, transparent, rgba(245,158,11,0.25), transparent); }
+
+  /* ─ Stat band ─ */
+  .stat-band {
+    background: rgba(10,15,11,0.95);
+    border-top: 1px solid rgba(245,158,11,0.10);
+    border-bottom: 1px solid rgba(245,158,11,0.10);
+  }
+
+  /* ─ Keyframes ─ */
+  @keyframes float-gentle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes gold-pulse   { 0%,100%{opacity:0.6} 50%{opacity:1} }
+  @keyframes grain        { 0%,100%{transform:translate(0,0)} 25%{transform:translate(2px,-1px)} 50%{transform:translate(-1px,2px)} 75%{transform:translate(1px,1px)} }
+
+  .animate-float-gentle { animation: float-gentle 6s ease-in-out infinite; }
+  .animate-gold-pulse   { animation: gold-pulse 3s ease-in-out infinite; }
+}
